@@ -429,7 +429,11 @@ img, svg { display: block; max-width: 100%; }
   .nav-item { flex-direction: row; gap: 12px; font-size: 14px; padding: 12px 14px; justify-content: flex-start; border-radius: 14px; }
   .nav-item svg { width: 20px; height: 20px; }
   .hero h1 { font-size: 36px; }
-  .hero-art { width: 250px; right: 8px; bottom: -10px; }
+  .hero-art {
+    width: 250px; right: 8px; bottom: -10px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%);
+    mask-image: linear-gradient(90deg, transparent, #000 34%);
+  }
   .grid-2 { gap: 16px; }
   .toast { left: calc(50% + 132px); }
   .screen { max-width: 900px; }

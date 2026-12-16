@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import Art from '../components/Art';
+import Ink from '../components/Ink';
+import { inkFor } from '../lib/inkMap';
 import Icon from '../components/Icons';
 import Quiz from '../components/Quiz';
 import { Accordion, VerseBlock } from '../components/UI';
@@ -103,7 +105,10 @@ export default function LessonPage() {
             <span className="pill terra">Story</span>
             <span className="tiny muted">A true-to-life story to open the lesson</span>
           </div>
-          <h2 style={{ fontSize: 23, lineHeight: 1.2 }}>{lesson.story.title}</h2>
+          <div className="ink-banner lesson-ink">
+            <Ink name={inkFor(lesson.art)} />
+          </div>
+          <h2 style={{ fontSize: 23, lineHeight: 1.2, marginTop: 14 }}>{lesson.story.title}</h2>
           <div style={{ marginTop: 12 }}>
             {lesson.story.text.map((p, i) => (
               <p key={i} className="body-text" style={{ fontFamily: i === 0 ? 'var(--font-display)' : undefined, fontSize: i === 0 ? 16 : 14.5 }}>

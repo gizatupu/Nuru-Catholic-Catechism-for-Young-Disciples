@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Art from '../components/Art';
+import Ink from '../components/Ink';
 import Icon from '../components/Icons';
 import { ProgressRing, SectionHead } from '../components/UI';
 import { useStore } from '../lib/store';
 import { ALL_LESSONS, DAILY_POOL, LEVELS } from '../data/levels';
 import { liturgicalYearLetter, seasonInfo, YEARS } from '../data/calendar';
+import { STORIES } from '../data/stories';
 
 const DAY_MS = 86400000;
 
@@ -43,6 +45,8 @@ export default function Home() {
   const dailyDone = !!daily[todayKey()];
   const [dailyPick, setDailyPick] = useState(null);
   const [dailyAnswered, setDailyAnswered] = useState(false);
+
+  const storyOfDay = STORIES[dayIndex % STORIES.length];
 
   const votd = useMemo(() => {
     const pool = ALL_LESSONS.flatMap((l) => l.verses);
@@ -161,6 +165,25 @@ export default function Home() {
           <p className="tiny muted" style={{ marginTop: 8 }}>You have already completed today’s challenge. Come back tomorrow.</p>
         )}
       </div>
+
+      <SectionHead
+        eyebrow="Bible stories"
+        title="A story for today"
+        action={<Link to="/stories" className="link-more">All {STORIES.length} →</Link>}
+      />
+      <Link to={`/stories/${storyOfDay.id}`} className="card story-home-card">
+        <div className="story-home-art">
+          <Ink name={storyOfDay.art} />
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div className="eyebrow">{storyOfDay.collectionLabel} · {storyOfDay.ref}</div>
+          <h3 style={{ fontSize: 17, marginTop: 3, lineHeight: 1.2 }}>{storyOfDay.title}</h3>
+          <p className="small muted" style={{ marginTop: 5, lineHeight: 1.45 }}>{storyOfDay.summary}</p>
+          <span className="pill gold" style={{ marginTop: 9 }}>
+            <Icon name="spark" size={11} strokeWidth={2.4} /> Read · +12 XP
+          </span>
+        </div>
+      </Link>
 
       <SectionHead eyebrow={`Year ${yearLetter}`} title="Today in the Church" action={<Link to="/calendar" className="link-more">Full calendar →</Link>} />
       <Link to="/calendar" className="card" style={{ display: 'block' }}>

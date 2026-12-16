@@ -9,12 +9,16 @@ packaged for Android with Capacitor.
 | --- | --- |
 | **Six levels** (Little Lights → Apostles in Training) | 30 lessons, five per level, matched to age bands. Every lesson has a story, the Church's teaching (with CCC references), Scripture, real-life application, Q&A and a quiz. |
 | **Liturgical calendar** | Seasons with their colours, the three-year Sunday cycle (Year A · Matthew, Year B · Mark, Year C · Luke), and 61 celebrations with Gospel references. The current year and season are detected automatically. |
+| **Bible stories** | 81 stories and parables — 26 Old Testament, 28 New Testament, 27 parables — each with a retelling for children, a one-line version for the youngest, a "go deeper" note for teenagers and adults, a key verse, a question to wonder about, and an ink illustration in the style of Annie Vallotton. |
 | **Community** | Jumuiya (small Christian community), CMA, CWA and the works of mercy, each with charism, practice, Q&A and a "try this" step. |
 | **Prayers** | Daily prayers, the Creed and Acts, devotions, jumuiya and national prayers, Kiswahili prayers, the Rosary with all twenty mysteries, and the Stations of the Cross. |
-| **Gamification** | XP and ranks, day streaks, 16 badges, a daily challenge, lesson quizzes with instant feedback, confetti and toasts. |
+| **Gamification** | XP and ranks, day streaks, 18 badges (including Story Scholar and Keeper of Stories), a daily challenge, lesson quizzes with instant feedback, confetti and toasts. |
 | **My Walk** | Progress, badges, saved verses, level switching, name change and reset. |
 
 All content is bundled — no network needed after install.
+
+Illustrations are hand-drawn SVG line art (`src/components/Ink.jsx`): black ink on warm paper, round heads,
+no faces, generous white space — the visual language of Annie Vallotton's Bible drawings.
 
 ## Run the web app
 
@@ -22,6 +26,7 @@ All content is bundled — no network needed after install.
 npm install
 npm run dev          # http://localhost:5173
 npm run build        # production build in dist/
+npm start            # serve the production build on http://localhost:12000
 npm run preview      # serve the production build
 ```
 

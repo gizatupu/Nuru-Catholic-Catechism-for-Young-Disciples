@@ -15,6 +15,8 @@ export const BADGES = [
   { id: 'prayer-10', name: 'Prayer Warrior', desc: 'Pray 10 prayers', icon: 'hands', test: (s) => Object.values(s.prayersRead).filter(Boolean).length >= 10 },
   { id: 'daily-5', name: 'Daily Light', desc: '5 daily challenges', icon: 'spark', test: (s) => Object.keys(s.daily).length >= 5 },
   { id: 'jumuiya-5', name: 'Jumuiya Servant', desc: 'Serve in 5 community tasks', icon: 'people', test: (s) => Object.values(s.jumuiyaDone).filter(Boolean).length >= 5 },
+  { id: 'story-scholar', name: 'Story Scholar', desc: 'Explore 10 Bible stories', icon: 'book', test: (s) => Object.keys(s.storiesRead || {}).length >= 10 },
+  { id: 'story-elder', name: 'Keeper of Stories', desc: 'Explore 30 Bible stories', icon: 'scroll', test: (s) => Object.keys(s.storiesRead || {}).length >= 30 },
   { id: 'rank-disciple', name: 'Rank: Disciple', desc: 'Reach 400 XP', icon: 'up', test: (s) => s.xp >= 400 },
   { id: 'rank-witness', name: 'Rank: Witness', desc: 'Reach 750 XP', icon: 'up', test: (s) => s.xp >= 750 },
   { id: 'rank-apostle', name: 'Rank: Apostle', desc: 'Reach 1200 XP', icon: 'up', test: (s) => s.xp >= 1200 },

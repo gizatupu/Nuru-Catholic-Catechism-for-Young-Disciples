@@ -15,6 +15,7 @@ const initial = {
   badges: [],
   daily: {},
   prayersRead: {},
+  storiesRead: {},
   savedVerses: [],
   jumuiyaDone: {},
   settings: { sound: true },
@@ -140,6 +141,14 @@ export function StoreProvider({ children }) {
     });
   }, []);
 
+  const markStoryRead = useCallback((id) => {
+    setState((s) => {
+      if (s.storiesRead[id]) return s;
+      return { ...s, storiesRead: { ...s.storiesRead, [id]: Date.now() }, xp: s.xp + 12 };
+    });
+    notify('Story explored · +12 XP');
+  }, [notify]);
+
   const toggleJumuiya = useCallback((id) => {
     setState((s) => ({ ...s, jumuiyaDone: { ...s.jumuiyaDone, [id]: !s.jumuiyaDone[id] } }));
   }, []);
@@ -180,6 +189,7 @@ export function StoreProvider({ children }) {
       markDaily,
       togglePrayer,
       toggleSavedVerse,
+      markStoryRead,
       toggleJumuiya,
       setProfile,
       reset,
@@ -188,7 +198,7 @@ export function StoreProvider({ children }) {
       celebrate,
       todayKey,
     }),
-    [state, completedCount, addXp, completeLesson, recordQuiz, markDaily, togglePrayer, toggleSavedVerse, toggleJumuiya, setProfile, reset, notify, toast, celebrate]
+    [state, completedCount, addXp, completeLesson, recordQuiz, markDaily, togglePrayer, toggleSavedVerse, markStoryRead, toggleJumuiya, setProfile, reset, notify, toast, celebrate]
   );
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

@@ -50,6 +50,7 @@ export default function Icon({ name, size = 22, strokeWidth = 1.7, className = '
 export const NAV = [
   { to: '/', label: 'Home', icon: 'home' },
   { to: '/learn', label: 'Learn', icon: 'book' },
+  { to: '/stories', label: 'Stories', icon: 'bookOpen' },
   { to: '/calendar', label: 'Calendar', icon: 'calendar' },
   { to: '/community', label: 'Community', icon: 'people' },
   { to: '/me', label: 'My Walk', icon: 'user' },

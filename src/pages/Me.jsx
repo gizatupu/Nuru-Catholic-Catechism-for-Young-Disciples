@@ -5,10 +5,11 @@ import { ProgressRing, SectionHead } from '../components/UI';
 import { useStore } from '../lib/store';
 import { BADGES } from '../data/badges';
 import { ALL_LESSONS, LEVELS } from '../data/levels';
+import { STORIES } from '../data/stories';
 
 export default function Me() {
   const store = useStore();
-  const { name, xp, rank, streak, badges, completedLessons, quizScores, savedVerses, prayersRead, daily, levelId, setProfile, reset } = store;
+  const { name, xp, rank, streak, badges, completedLessons, quizScores, savedVerses, prayersRead, daily, levelId, setProfile, reset, storiesRead = {} } = store;
   const [confirming, setConfirming] = useState(false);
   const isNative = typeof window !== 'undefined' && !!window.Capacitor?.isNativePlatform?.();
 
@@ -16,6 +17,7 @@ export default function Me() {
   const perfect = Object.values(quizScores).filter((q) => q.correct === q.total).length;
   const prayers = Object.values(prayersRead).filter(Boolean).length;
   const dailies = Object.keys(daily).length;
+  const storiesDone = Object.keys(storiesRead).length;
   const currentLevel = LEVELS.find((l) => l.id === levelId) || LEVELS[0];
 
   return (
@@ -80,6 +82,26 @@ export default function Me() {
           </div>
         </div>
       </div>
+
+      <Link to="/stories" className="card" style={{ display: 'block', marginTop: 12 }}>
+        <div className="row between">
+          <div className="row" style={{ gap: 11 }}>
+            <span className="lesson-link-icon">
+              <Icon name="bookOpen" size={18} strokeWidth={2} />
+            </span>
+            <div>
+              <b style={{ fontSize: 14 }}>Bible stories</b>
+              <div className="tiny muted">
+                {storiesDone} of {STORIES.length} explored
+              </div>
+            </div>
+          </div>
+          <Icon name="chevronRight" size={16} strokeWidth={2} />
+        </div>
+        <div className="bar thin" style={{ marginTop: 10 }}>
+          <i style={{ width: `${Math.round((storiesDone / STORIES.length) * 100)}%` }} />
+        </div>
+      </Link>
 
       <SectionHead eyebrow={`${badges.length} of ${BADGES.length}`} title="Badges" sub="Earned by walking, not by winning." />
       <div className="badges">

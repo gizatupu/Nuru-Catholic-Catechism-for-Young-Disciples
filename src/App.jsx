@@ -10,6 +10,8 @@ import CalendarPage from './pages/CalendarPage';
 import Community from './pages/Community';
 import Prayers from './pages/Prayers';
 import Me from './pages/Me';
+import Stories from './pages/Stories';
+import Story from './pages/Story';
 
 function Shell() {
   const { onboarded } = useStore();
@@ -27,6 +29,8 @@ function Shell() {
         <Route path="/community" element={<Community />} />
         <Route path="/prayers" element={<Prayers />} />
         <Route path="/me" element={<Me />} />
+        <Route path="/stories" element={<Stories />} />
+        <Route path="/stories/:storyId" element={<Story />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </Layout>

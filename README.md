@@ -40,6 +40,17 @@ npx cap sync android
 cd android && ./gradlew assembleRelease
 ```
 
+Signing details are read from `android/keystore.properties`, which is not committed:
+
+```properties
+storeFile=../nuru-release.keystore
+storePassword=…
+keyAlias=…
+keyPassword=…
+```
+
+Without that file the release build falls back to the debug key, so a fresh clone still builds.
+
 The signed APK lands in `android/app/build/outputs/apk/release/app-release.apk`.
 Copy it to `dist/nuru.apk` to offer it as a download from the web build.
 

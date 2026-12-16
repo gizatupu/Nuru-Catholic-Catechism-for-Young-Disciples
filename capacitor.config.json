@@ -1,0 +1,19 @@
+{
+  "appId": "org.nuru.catechism",
+  "appName": "Nuru",
+  "webDir": "dist",
+  "backgroundColor": "#FBF6EC",
+  "android": {
+    "backgroundColor": "#FBF6EC",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#FBF6EC",
+      "showSpinner": false,
+      "launchAutoHide": true,
+      "launchShowDuration": 900
+    }
+  }
+}

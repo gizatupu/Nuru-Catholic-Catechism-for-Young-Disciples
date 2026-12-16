@@ -3,8 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Nuru — Catholic catechism app for young disciples (ages 8-18)",
+  "description": "Nuru \u2014 Catholic catechism app for young disciples (ages 8-18)",
   "scripts": {
+    "start": "vite preview --host 0.0.0.0 --port 12000 --strictPort",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"

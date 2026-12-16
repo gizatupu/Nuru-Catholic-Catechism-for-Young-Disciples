@@ -46,7 +46,7 @@ export default function Onboarding() {
         <div className="onboard-card">
         {step === 0 && (
           <div className="fade-in">
-            <div style={{ borderRadius: 28, overflow: 'hidden', boxShadow: 'var(--shadow-md)', border: '1px solid var(--line)' }}>
+            <div className="art-banner" style={{ borderRadius: 28, maxHeight: 320 }}>
               <Art name="church" />
             </div>
             <h1 style={{ fontSize: 40, lineHeight: 1.02, marginTop: 22 }}>

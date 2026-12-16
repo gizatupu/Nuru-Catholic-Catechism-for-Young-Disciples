@@ -146,7 +146,7 @@ const Halo = ({ x, y, r = 15, color = C.gold }) => <ellipse cx={x} cy={y} rx={r}
 
 function Scene({ children, id, sky = [C.sky, C.skyWarm], night = false, fit = 'xMidYMax slice' }) {
   return (
-    <svg viewBox="0 0 320 200" preserveAspectRatio={fit} xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" style={{ width: '100%', height: '100%' }}>
+    <svg viewBox="0 0 320 200" preserveAspectRatio={fit} xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }}>
       <defs>
         <linearGradient id={`sk-${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor={night ? '#241f52' : sky[0]} />
